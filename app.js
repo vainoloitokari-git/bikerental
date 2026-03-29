@@ -7,6 +7,7 @@ async function loadBikes() {
   renderBikes(bikes);
   initFilters();
   initBooking();
+  populateBikeSelect(bikes);
 }
 
 function initFilters() {
@@ -39,14 +40,15 @@ function renderBikes(list) {
     const card = document.createElement("div");
     card.className = "card";
 
-    const imgUrl = bike.img_url;
-
     card.innerHTML = `
-      <img src="${imgUrl}" alt="${bike.model}">
+      <img src="${bike.img_url}" alt="${bike.model}">
       <h3>${bike.model}</h3>
-      <p>Valmistaja: ${bike.manuf}</p>
-      <p>Vaihteet: ${bike.gear} (${bike.gear_manuf})</p>
-      <p>Koko: ${bike.size}"</p>
+
+      <p><strong>Merkki:</strong> ${bike.manuf}</p>
+      <p><strong>Vaihteiden määrä:</strong> ${bike.gear} (${bike.gear_manuf})</p>
+      <p><strong>Koko:</strong> ${bike.size}"</p>
+      <p><strong>Kuvaus:</strong> ${bike.details}</p>
+
       <button onclick="openBooking('${bike.model}')">Varaa</button>
     `;
 
@@ -69,12 +71,15 @@ function initBooking() {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
 
-    alert(
-      "Varaus vastaanotettu!\n\n" +
-      `Pyörä: ${data.bike}\n` +
-      `Nimi: ${data.customer}\n` +
-      `Aika: ${data.start} - ${data.end}`
-    );
+alert(
+  "Varaus vastaanotettu!\n\n" +
+  `Pyörä: ${data.bike}\n` +
+  `Nimi: ${data.customer}\n` +
+  `Sähköposti: ${data.email}\n` +
+  `Puhelinnumero: ${data.phone}\n` +
+  `Paikkakunta: ${data.location}\n` +
+  `Aika: ${data.start} - ${data.end}`
+);
 
     modal.style.display = "none";
     form.reset();
@@ -82,8 +87,22 @@ function initBooking() {
 }
 
 function openBooking(bikeName) {
-  document.getElementById("bikeInput").value = bikeName;
+  const select = document.getElementById("bikeSelect");
+  select.value = bikeName;
   document.getElementById("bookingModal").style.display = "flex";
 }
+
+function populateBikeSelect(bikes) {
+  const select = document.getElementById("bikeSelect");
+  select.innerHTML = "";
+
+  bikes.forEach(bike => {
+    const option = document.createElement("option");
+    option.value = bike.model;
+    option.textContent = bike.model;
+    select.appendChild(option);
+  });
+}
+
 
 loadBikes();

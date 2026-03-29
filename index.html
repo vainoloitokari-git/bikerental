@@ -8,7 +8,7 @@
 <body>
 
 <header>
-  <h1>Bikerental</h1>
+  <h1>Väiskinpyörät -- Luotettava pyöränvuokraus firima</h1>
   <input id="search" type="text" placeholder="Hae pyörää...">
 </header>
 
@@ -26,30 +26,65 @@
 </main>
 
 <footer>
-  <p>© Väiskinpyörät</p>
+  <div class="footer-section">
+    <h3>Vaasa</h3>
+    <p>Puh: +358 123 456 753</p>
+    <p>Avoinna: Ma–La 9–16</p>
+  </div>
+
+  <div class="footer-section">
+    <h3>Tampere</h3>
+    <p>Puh: +358 987 653 134</p>
+    <p>Avoinna: Ma–La 8–17</p>
+  </div>
+
+  <div class="footer-section">
+    <h3>Seuraa meitä</h3>
+    <p>Facebook</p>
+    <p>Instagram</p>
+    <p>Tiktok</p>
+  </div>
+
+    <p> @Väiskinpyörät</p>
 </footer>
 
 <div id="bookingModal" class="modal">
   <div class="modal-content">
-    <h2>Varaa pyörä</h2>
-    <form id="bookingForm">
-      <label>Pyörä</label>
-      <input id="bikeInput" name="bike" readonly>
+<h2>Pyöränvuokraus pyyntö</h2>
 
-      <label>Nimi</label>
-      <input name="customer" required>
+<form id="bookingForm">
 
-      <label>Alkupäivä</label>
-      <input type="date" name="start" required>
+  <label for="bikeSelect">Valitse pyörä</label>
+  <select id="bikeSelect" name="bike" required></select>
 
-      <label>Loppupäivä</label>
-      <input type="date" name="end" required>
+  <label for="customerInput">Nimi</label>
+  <input id="customerInput" name="customer" required>
 
-      <div class="modal-actions">
-        <button type="button" id="cancelBooking">Peruuta</button>
-        <button type="submit">Lähetä varaus</button>
-      </div>
-    </form>
+  <label for="emailInput">Sähköposti</label>
+  <input id="emailInput" type="email" name="email" required>
+
+  <label for="phoneInput">Puhelinnumero</label>
+  <input id="phoneInput" type="tel" name="phone" required>
+
+  <label for="locationSelect">Paikkakunta</label>
+  <select id="locationSelect" name="location" required>
+    <option value="Vaasa">Vaasa</option>
+    <option value="Tampere">Tampere</option>
+  </select>
+
+  <label for="startInput">Alkupäivä</label>
+  <input id="startInput" type="date" name="start" required>
+
+  <label for="endInput">Loppupäivä</label>
+  <input id="endInput" type="date" name="end" required>
+
+  <div class="modal-actions">
+    <button type="button" id="cancelBooking">Peruuta</button>
+    <button type="submit">Lähetä pyyntö</button>
+  </div>
+
+</form>
+
   </div>
 </div>
 

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bikerental</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Bikerental</h1>
+  <input id="search" type="text" placeholder="Hae pyörää...">
+</header>
+
+<div class="filters">
+  <select id="typeFilter">
+    <option value="">Kaikki tyypit</option>
+    <option value="electric">Sähköpyörät</option>
+    <option value="mountain">Maastopyörät</option>
+    <option value="city">Kaupunkipyörät</option>
+  </select>
+</div>
+
+<main>
+  <section id="bike-list" class="grid"></section>
+</main>
+
+<footer>
+  <p>© Väiskinpyörät</p>
+</footer>
+
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <h2>Varaa pyörä</h2>
+    <form id="bookingForm">
+      <label>Pyörä</label>
+      <input id="bikeInput" name="bike" readonly>
+
+      <label>Nimi</label>
+      <input name="customer" required>
+
+      <label>Alkupäivä</label>
+      <input type="date" name="start" required>
+
+      <label>Loppupäivä</label>
+      <input type="date" name="end" required>
+
+      <div class="modal-actions">
+        <button type="button" id="cancelBooking">Peruuta</button>
+        <button type="submit">Lähetä varaus</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

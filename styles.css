@@ -222,3 +222,29 @@ footer {
   font-size: 1rem;
   background: white;
 }
+
+.card img {
+  width: 100%;
+  height: 170px;
+  max-height: 170px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.card {
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}

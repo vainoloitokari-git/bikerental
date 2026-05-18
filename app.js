@@ -61,35 +61,52 @@ function initBooking() {
   const form = document.getElementById("bookingForm");
   const cancelBtn = document.getElementById("cancelBooking");
 
-  cancelBtn.addEventListener("click", () => modal.style.display = "none");
+  cancelBtn.addEventListener("click", () => {
+    modal.classList.remove("show");
+    setTimeout(() => modal.style.display = "none", 200);
+    document.body.style.overflow = "auto";
+  });
 
   modal.addEventListener("click", e => {
-    if (e.target === modal) modal.style.display = "none";
+    if (e.target === modal) {
+      modal.classList.remove("show");
+      setTimeout(() => modal.style.display = "none", 200);
+      document.body.style.overflow = "auto";
+    }
   });
 
   form.addEventListener("submit", e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
 
-alert(
-  "Varaus vastaanotettu!\n\n" +
-  `Pyörä: ${data.bike}\n` +
-  `Nimi: ${data.customer}\n` +
-  `Sähköposti: ${data.email}\n` +
-  `Puhelinnumero: ${data.phone}\n` +
-  `Paikkakunta: ${data.location}\n` +
-  `Aika: ${data.start} - ${data.end}`
-);
+    alert(
+      "Varaus vastaanotettu!\n\n" +
+      `Pyörä: ${data.bike}\n` +
+      `Nimi: ${data.customer}\n` +
+      `Sähköposti: ${data.email}\n` +
+      `Puhelinnumero: ${data.phone}\n` +
+      `Paikkakunta: ${data.location}\n` +
+      `Aika: ${data.start} - ${data.end}`
+    );
 
-    modal.style.display = "none";
+    modal.classList.remove("show");
+    setTimeout(() => modal.style.display = "none", 200);
+    document.body.style.overflow = "auto";
+
     form.reset();
   });
 }
 
 function openBooking(bikeName) {
+  const modal = document.getElementById("bookingModal");
   const select = document.getElementById("bikeSelect");
+
   select.value = bikeName;
-  document.getElementById("bookingModal").style.display = "flex";
+
+  modal.style.display = "flex";
+  modal.classList.add("show");
+
+  document.body.style.overflow = "hidden";
 }
 
 function populateBikeSelect(bikes) {
@@ -103,6 +120,5 @@ function populateBikeSelect(bikes) {
     select.appendChild(option);
   });
 }
-
 
 loadBikes();

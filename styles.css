@@ -119,34 +119,15 @@ footer {
   align-items: center;
   justify-content: center;
   padding: 1rem;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-.modal-content {
-  background: white;
-  padding: 1.5rem 1.8rem;
-  border-radius: var(--radius);
-  max-width: 420px;
-  width: 100%;
-  box-shadow: var(--shadow);
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
-@media (max-width: 700px) {
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .modal-content {
@@ -213,27 +194,6 @@ footer {
 
 .modal-actions button[type="submit"]:hover {
   background: var(--primary-dark);
-}
-
-.modal-content select {
-  padding: 0.6rem;
-  border-radius: var(--radius);
-  border: 1px solid #ccc;
-  font-size: 1rem;
-  background: white;
-}
-
-.card img {
-  width: 100%;
-  height: 170px;
-  max-height: 170px;
-  object-fit: cover;
-  border-radius: var(--radius);
-}
-
-.card {
-  max-width: 350px;
-  margin: 0 auto;
 }
 
 html, body {
